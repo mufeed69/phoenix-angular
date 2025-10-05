@@ -1,0 +1,58 @@
+/* Make canvas fixed and cover viewport */
+#canvas-box {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1; /* behind content if content uses higher z-index */
+    pointer-events: none; /* allow clicks on content through canvas */
+    background: linear-gradient(to bottom, #1a1a1a, #b22222, #ff4500); /* Black to deep red to orange */
+}
+
+/* Scroll container sits above canvas */
+#scroll-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Each section full viewport height */
+.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+
+/* Content boxes */
+.content {
+  max-width: 560px;
+  background: rgba(255,255,255,0.02);
+  padding: 2rem;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 6px 30px rgba(0,0,0,0.4);
+  color: #fff;
+}
+
+/* Align helpers */
+.align-right { margin-left: auto; text-align: right; }
+.align-left  { margin-right: auto; text-align: left; }
+.center { margin: 0 auto; text-align: center; }
+
+/* Simple button */
+.cta {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+
+/* Typography */
+h1, h2 { margin: 0 0 0.6rem 0; font-weight: 700; }
+p, li, blockquote { margin: 0.4rem 0; color: #ddd; }
